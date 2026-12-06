@@ -1,0 +1,164 @@
+/* 추가 기능(0 목적 소개 · 5 취약성 진단·순위 안정성 · 6 예산 배분 · 7 대응 전략 실험실 · 8 보관함·리포트) 전용 스타일 — features.js·lab.js·vault.js와 함께 쓴다.
+   색·글꼴 토큰은 style.css의 :root 값을 그대로 쓴다. */
+
+/* ---- 5. 취약성 진단 ---- */
+.weights output{font-weight:600;color:var(--teal-ink);margin-left:6px}
+.weights input[type=range]{padding:0;border:0;accent-color:var(--ink);cursor:pointer;background:none;box-shadow:none}
+.map-wrap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px;margin-top:8px}
+.map-wrap svg{width:100%;height:auto;display:block;max-width:900px;margin:auto}
+.map-wrap svg text{font-family:var(--sans)}
+.map-wrap circle[data-code]{cursor:pointer}
+.map-wrap circle[data-code]:hover{stroke:var(--ink);stroke-width:2}
+.legend-ramp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.88rem;color:var(--ink-2);margin:8px 0}
+.ramp{display:inline-block;width:160px;height:12px;border-radius:6px;border:1px solid var(--line-2);background:linear-gradient(90deg,rgb(207,225,226),rgb(222,166,82),rgb(128,42,24))}
+.dot-gray{display:inline-block;width:12px;height:12px;border-radius:50%;background:#B9AD9B;border:1px solid var(--ink-3);margin-right:6px;vertical-align:-1px}
+.gray-key{margin-left:14px}
+.detail-box{background:var(--sky-soft);border:1px solid #C6DADB;border-left:4px solid var(--teal);padding:12px 16px;border-radius:0 12px 12px 0;margin:10px 0;font-size:.95rem}
+.detail-box h4{margin:0 0 6px;font-size:1.05rem;font-family:var(--serif)}
+.detail-box p{margin:6px 0}
+.defs li{margin:7px 0}
+.flag{color:var(--copper);font-weight:700;cursor:help}
+
+/* ---- 6. 예산 배분 ---- */
+fieldset.excl{border:1px solid var(--line-2);border-radius:12px;margin:16px 0;padding:6px 16px 12px;background:#fff}
+fieldset.excl legend{font-weight:600;padding:0 8px}
+.chips{list-style:none;padding:0;margin:8px 0;display:flex;gap:8px;flex-wrap:wrap}
+.chips li{background:var(--teal-soft);border:1px solid #AFCDD0;border-radius:999px;padding:3px 6px 3px 12px;font-size:.9rem}
+.chips button{padding:1px 9px;font-size:.8rem;margin:0 0 0 6px;background:#fff;color:var(--teal-ink);border:1px solid var(--teal);box-shadow:none;font-weight:500}
+td button.mini{padding:2px 9px;font-size:.8rem;margin:2px 4px 2px 0;background:#fff;color:var(--teal-ink);border:1px solid var(--teal);box-shadow:none;font-weight:500;white-space:nowrap}
+td button.mini:hover:not(:disabled){background:var(--teal-soft)}
+tr.goal-row td{font-weight:700;background:var(--sky-soft)}
+.curve svg{width:100%;height:auto;max-width:760px;display:block}
+.curve svg text{font-family:var(--sans)}
+.curve .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem;color:var(--ink-2);margin:4px 0 8px}
+.curve .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* ---- 7. 예측해 보기(선택형 퀴즈) 보기 항목 ---- */
+fieldset.q{border:1px solid var(--line-2);border-radius:12px;margin:14px 0;padding:6px 14px 10px;background:#fff}
+fieldset.q legend{font-weight:700;padding:0 8px}
+.opt{display:flex;align-items:center;gap:8px;margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-weight:400;cursor:pointer;background:var(--paper)}
+.opt:hover{background:var(--sky-soft)}
+.opt input[type=radio]{display:inline-block;width:auto;margin:0;flex:none;accent-color:var(--ink);box-shadow:none}
+.opt.correct{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--err-soft);border-color:var(--err)}
+.opt .mark{margin-left:auto;font-weight:700;font-size:.85rem;white-space:nowrap}
+.opt.correct .mark{color:var(--ok)}
+.opt.wrong .mark{color:var(--err)}
+.explain{background:var(--sky-soft);border:1px solid #C6DADB;border-left:4px solid var(--teal);padding:10px 14px;border-radius:0 12px 12px 0;margin:10px 0;font-size:.95rem}
+.explain p{margin:4px 0}
+
+
+/* ---- 0. 목적 소개와 분석 흐름 ---- */
+.purpose{background:var(--tray);border:1px solid var(--line);border-radius:14px;padding:16px 20px 18px;margin:0 0 22px}
+.purpose-k{margin:0 0 4px;font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--teal-ink)}
+.purpose-t{margin:0 0 14px;font-family:var(--serif);font-size:1.02rem;line-height:1.7}
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.flow li{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:.86rem;color:var(--ink-2);line-height:1.45}
+.flow li b{display:block;color:var(--ink);font-size:.95rem;margin-bottom:2px}
+.flow li:not(:last-child)::after{content:'→';position:absolute;right:-14px;top:50%;width:14px;transform:translateY(-50%);text-align:center;color:var(--ink-3);font-size:.9rem;z-index:1}
+
+/* ---- 공통: 범례·단추·입력 ---- */
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.86rem;color:var(--ink-2);margin:4px 0 8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sw.loss{background:var(--copper)}
+.sw.gain{background:rgba(6,125,160,.55);border:1px dashed var(--teal)}
+.sw.band{background:var(--teal);width:18px;height:8px;border-radius:4px;vertical-align:1px}
+.sw.whisker{background:var(--ink-3);width:18px;height:2px;border-radius:0;vertical-align:3px}
+.sw.med{background:#fff;border:2px solid var(--ink);border-radius:50%;width:11px;height:11px}
+.sw.base{background:var(--copper);width:10px;height:10px;border-radius:1px;transform:rotate(45deg)}
+.sw.kline{background:none;border-top:2px dashed var(--ink);width:18px;height:0;border-radius:0;vertical-align:4px}
+button.mini{padding:2px 9px;font-size:.8rem;margin:0;background:#fff;color:var(--teal-ink);border:1px solid var(--teal);box-shadow:none;font-weight:500;white-space:nowrap}
+button.mini:hover:not(:disabled){background:var(--teal-soft)}
+input[type=checkbox]{display:inline-block;width:auto;margin:0 8px 0 0;accent-color:var(--ink);vertical-align:-2px}
+textarea{display:block;width:100%;padding:10px 12px;border:1px solid var(--line-2);border-radius:var(--radius-sm);font:inherit;font-weight:400;line-height:1.6;margin-top:6px;background:#fff;color:var(--ink);resize:vertical;transition:border-color .15s,box-shadow .15s}
+textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(91,141,147,.3)}
+.save-msg{margin-left:8px;font-size:.86rem;color:var(--ok)}
+.delta{color:var(--ink-3);font-family:var(--mono);font-size:.74rem}
+
+/* ---- 5-4. 순위 안정성 ---- */
+.sn-lines{padding-left:20px}
+.sn-lines li{margin:6px 0}
+.judge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.judge.ok{background:var(--ok-soft);color:var(--ok)}
+.judge.mid{background:var(--teal-soft);color:var(--teal-ink)}
+.judge.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.judge.low{background:var(--tray);color:var(--ink-2)}
+
+/* ---- 7. 대응 전략 실험실 ---- */
+.lab-story{background:var(--sky-soft);border:1px solid #C6DADB;border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:10px 14px}
+details.predict{border:1px dashed var(--line-2);border-radius:12px;padding:6px 16px 12px;background:var(--paper);margin:14px 0}
+.strats{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin:12px 0}
+.strat{border:1px solid var(--line);border-radius:14px;padding:12px 16px 8px;background:#fff;min-width:0}
+.strat-head{display:flex;gap:8px;align-items:center}
+.strat-head input[type=text]{margin:0;flex:1;min-width:0;font-weight:600}
+.strat-badge{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--cream);font-family:var(--mono);font-weight:700}
+.strat .row-inputs{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0 12px}
+.strat fieldset.excl{margin:6px 0 4px}
+.lab-table th[scope=row]{text-align:left;font-weight:600;color:var(--ink);background:var(--tray);white-space:normal;min-width:150px}
+.lab-table thead th{white-space:normal;min-width:110px}
+.lab-table td.num{white-space:normal;min-width:110px}
+#lab-chart{max-width:none}
+#lab-narr h4{margin:0 0 6px;font-family:var(--serif)}
+#lab-detail details{margin:8px 0}
+
+/* ---- 8. 보관함·비교·리포트 ---- */
+.vt-table td{vertical-align:middle}
+.vt-table td input[type=text]{margin:0;min-width:170px}
+.vt-table td small.delta{display:block}
+.vt-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.file-mini{position:relative;display:inline-block;margin:5px 8px 5px 0;padding:6px 13px;border:1px solid var(--line-2);border-radius:var(--radius-sm);background:#fff;font-size:.88rem;font-weight:500;cursor:pointer}
+.file-mini:hover{background:var(--sky-soft);border-color:var(--sky-deep)}
+.file-mini:focus-within{box-shadow:0 0 0 3px rgba(91,141,147,.3)}
+.file-mini input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#vt-linkbox input{font-family:var(--mono);font-size:.82rem}
+.rp-opts .chk{display:block;font-weight:500;margin:8px 0}
+.rp-opts small{color:var(--ink-3);font-weight:400}
+.report{border:1px solid var(--line-2);border-radius:14px;background:#fff;padding:22px 30px 14px;margin:16px 0}
+.report h3{margin:0 0 8px;font-size:1.4rem}
+.report h4{margin:22px 0 6px;font-size:1.12rem;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.report h5{margin:16px 0 4px;font-size:1rem;font-family:var(--sans)}
+.report .rp-scroll{max-height:none;margin:10px 0 14px}
+
+@media(max-width:700px){
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow li:not(:last-child)::after{display:none}
+  .strats{grid-template-columns:1fr}
+  .report{padding:16px 14px 8px}
+}
+@media(max-width:600px){
+  .ramp{width:110px}
+}
+
+/* ---- 리포트 인쇄(PDF 저장): 리포트 본문만 남긴다 ---- */
+@media print{
+  @page{margin:16mm 14mm}
+  body.printing-report{background:#fff;font-size:11pt}
+  body.printing-report::before{display:none}
+  body.printing-report .cover,body.printing-report .sidebar,body.printing-report .topbar,body.printing-report .scrim,body.printing-report footer{display:none!important}
+  body.printing-report .shell{display:block;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;max-width:none}
+  body.printing-report .content{border:0;border-radius:0;box-shadow:none;padding:0;background:#fff}
+  body.printing-report main>:not(#vault){display:none!important}
+  body.printing-report #vault{border:0;border-radius:0;padding:0;margin:0;background:#fff}
+  body.printing-report #vault>:not(#rp-view){display:none!important}
+  body.printing-report .report{border:0;padding:0;margin:0}
+  body.printing-report .report .scroll{overflow:visible;max-height:none;border:0}
+  body.printing-report .report table{font-size:9pt}
+  body.printing-report .report thead{position:static!important;display:table-header-group}
+  body.printing-report .report tr{break-inside:avoid}
+  body.printing-report .report h4,body.printing-report .report h5,body.printing-report .report caption{break-after:avoid}
+}
+
+/* ---- 소비 환류(3·6·8절) · 8. 비용 구조 변화 ---- */
+fieldset.loop{margin:16px 0}
+fieldset.loop > label{margin:10px 0 4px;font-weight:600}
+fieldset.loop .note{margin:6px 0 4px}
+tr.cur td{background:var(--sky-soft);font-weight:600}
+.bar.total .bar-top span{font-weight:700}
+.bar.total{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line-2)}
+ul.narr{padding-left:20px}
+ul.narr li{margin:7px 0;line-height:1.65}
+#t-presets button{margin:0 6px 6px 0}
+
+/* 8-6 재취업 시나리오 표: 병목 글자가 한 글자씩 줄바꿈되지 않게, 산업명 칸에 최소 너비 */
+td.nw,th.nw{white-space:nowrap}
+td.nm{min-width:11em}
